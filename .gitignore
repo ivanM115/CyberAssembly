@@ -3,5 +3,4 @@ bin/
 *.class
 .idea/
 *.iml
-.vscode/
 nbproject/
