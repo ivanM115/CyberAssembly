@@ -59,7 +59,7 @@ public class DashboardTask implements Runnable {
         sb.append("\n============ DASHBOARD CyberAssembly [" + titulo + "] ============\n");
 
         String alerta = supervisor.isAlertaActiva() ? "ACTIVA (robots en pausa)" : "no";
-        sb.append("Alerta sobrecalentamiento: " + alerta + "\n");
+        sb.append("Alerta de sobrecalentamiento: " + alerta + "\n");
 
         int cantidad = cinta.getCantidad();
         sb.append("Cinta de baterias: " + barra(cantidad, cinta.getCapacidad())

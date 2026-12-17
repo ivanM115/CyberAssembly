@@ -37,7 +37,7 @@ public class CentralSoldadura {
     public int ocuparEstacion(int idRobot) throws InterruptedException {
         // 1) Esperamos a que haya hueco (si las N están ocupadas el robot se bloquea aquí).
         //    El acquire va FUERA del synchronized: si estuviera dentro, el robot se dormiría
-        //    con el monitor cogido y nadie podría liberar estaciones -> deadlock.
+        //    con el monitor cogido y nadie podría liberar estaciones -> bloqueo mutuo (deadlock).
         semaforo.acquire();
         // 2) Ya tenemos plaza, ahora buscamos cuál está libre
         return buscarYReservar(idRobot);

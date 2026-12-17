@@ -109,7 +109,7 @@ public class MainApp {
             // El sensor es demonio: no hace falta join(), muere solo cuando acaba el programa
 
         } catch (InterruptedException e) {
-            System.out.println("El hilo principal ha sido interrumpido");
+            System.out.println("Se ha interrumpido el hilo principal");
             Thread.currentThread().interrupt();
         }
 
@@ -120,12 +120,12 @@ public class MainApp {
         for (AGVTask agv : agvs) {
             bateriasCargadas += agv.getBateriasCargadas();
         }
-        int cochesEsperados = numRobots * cochesPorRobot;
+        int cochesPrevistos = numRobots * cochesPorRobot;
         int cochesCertificados = tauler.getCochesCertificados();
         int bateriasEnCinta = cinta.getCantidad();
 
         System.out.println("\n================ RESUMEN FINAL ================");
-        System.out.println("Coches esperados:              " + cochesEsperados);
+        System.out.println("Coches previstos:              " + cochesPrevistos);
         System.out.println("Coches certificados:           " + cochesCertificados);
         System.out.println("Baterias cargadas por los AGV: " + bateriasCargadas);
         System.out.println("Baterias usadas + en la cinta: " + cochesCertificados + " + " + bateriasEnCinta
@@ -133,7 +133,7 @@ public class MainApp {
         System.out.println("Averias: " + central.getAverias() + " | Reparadas: " + central.getReparaciones());
 
         // Si hubiera condiciones de carrera, alguno de estos números no cuadraría
-        if (cochesCertificados == cochesEsperados && bateriasCargadas == cochesCertificados + bateriasEnCinta) {
+        if (cochesCertificados == cochesPrevistos && bateriasCargadas == cochesCertificados + bateriasEnCinta) {
             System.out.println("OK: todo cuadra, no se ha perdido ni duplicado ningun coche ni bateria");
         } else {
             System.out.println("ERROR: los numeros no cuadran");
